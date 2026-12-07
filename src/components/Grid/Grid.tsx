@@ -21,9 +21,15 @@ export interface GridProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 // Static maps keep every shipped utility class in this file so the
-// Tailwind scanner emits them into the library CSS. The base is always a
-// single column (mobile-first); grid-cols-2..4 stay in the vocabulary so
-// consumers can set their own base via className.
+// Tailwind scanner emits them into the library CSS. grid-cols-1..4 stay
+// in the vocabulary (their rules ship) but the primitive does NOT pin a
+// base column class when `columns > 1`: co-emitting `grid-cols-1` next to
+// `sm:grid-cols-2` puts two equal-specificity grid-template rules on one
+// element, and in host builds that re-emit the plain utilities after this
+// library's compiled CSS (tailwind's @source scan of dist), the later
+// `.grid-cols-1` defeats the `@media` step — one column at every width.
+// Below the step the implicit single track stacks the cells, which is the
+// mobile-first behavior `grid-cols-1` expressed anyway.
 const columnBaseClasses: Record<GridColumns, string> = {
   1: "grid-cols-1",
   2: "grid-cols-2",
@@ -84,10 +90,9 @@ export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
 ) {
   const cx = twMerge(
     "grid",
-    columnBaseClasses[1],
     columns > 1
       ? columnStepClasses[columnsAt][columns as Exclude<GridColumns, 1>]
-      : null,
+      : columnBaseClasses[1],
     gapXClasses[gapX ?? gap],
     gapYClasses[gapY ?? gap],
     className,

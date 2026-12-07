@@ -43,7 +43,11 @@ describe("Grid", () => {
   it("applies the responsive step classes when columns > 1", () => {
     render(<Grid columns={2}>x</Grid>);
     const el = gridOf("x");
-    expect(el.className).toContain("grid-cols-1");
+    // No base grid-cols-1 alongside the step: two equal-specificity
+    // grid-template rules on one element let the later-in-source plain
+    // utility defeat the @media step in host builds (single column at
+    // every width). Below the step the implicit single track stacks.
+    expect(el.className).not.toContain("grid-cols-1");
     expect(el.className).toContain("sm:grid-cols-2");
   });
 
