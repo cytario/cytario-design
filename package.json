@@ -63,7 +63,7 @@
     "@storybook/addon-a11y": "10.2.10",
     "@storybook/addon-docs": "10.2.10",
     "@storybook/react": "10.2.10",
-    "@storybook/react-vite": "10.2.10",
+    "@storybook/react-vite": "11.0.5",
     "@tailwindcss/cli": "^4.2.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "4.2.1",
