@@ -17,7 +17,7 @@ Single source of truth for the cytario corporate identity -- from brand foundati
 
 ### Prerequisites
 
-- Node.js 22+
+- Node.js 26+
 
 ### Install and run
 
